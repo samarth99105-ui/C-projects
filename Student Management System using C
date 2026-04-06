@@ -1,0 +1,57 @@
+#include <stdio.h>
+
+struct Student {
+    int id;
+    char name[50];
+    float marks;
+};
+
+int main() {
+    struct Student s[100];
+    int count = 0;
+    int choice, i;
+
+    while (1) {
+        printf("\n--- Student Management System ---");
+        printf("\n1. Add Student");
+        printf("\n2. Display Students");
+        printf("\n3. Exit");
+
+        printf("\nEnter choice: ");
+        scanf("%d", &choice);
+
+        if (choice == 1) {
+            printf("Enter ID: ");
+            scanf("%d", &s[count].id);
+
+            printf("Enter Name: ");
+            scanf("%s", s[count].name);
+
+            printf("Enter Marks: ");
+            scanf("%f", &s[count].marks);
+
+            count++;
+            printf("Student added successfully!\n");
+        }
+        else if (choice == 2) {
+            if (count == 0) {
+                printf("No records found!\n");
+            } else {
+                for (i = 0; i < count; i++) {
+                    printf("\nID: %d", s[i].id);
+                    printf("\nName: %s", s[i].name);
+                    printf("\nMarks: %.2f\n", s[i].marks);
+                }
+            }
+        }
+        else if (choice == 3) {
+            printf("Exiting...");
+            break;
+        }
+        else {
+            printf("Invalid choice!\n");
+        }
+    }
+
+    return 0;
+}
